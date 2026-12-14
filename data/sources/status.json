@@ -1,0 +1,64 @@
+{
+ "ams_mars": {
+  "checked": "2026-11-11",
+  "message": "set MARS_API_KEY",
+  "result": "no key",
+  "rows": null,
+  "updated": null
+ },
+ "ams_report": {
+  "checked": "2026-11-11",
+  "message": "94 new issues, 12 from the mirror, 2 files that are not the honey report",
+  "notice": "Source: USDA AMS, National Honey Report (FVMHONEY), PDF files of ESMIS and ams.usda.gov (public domain), accessed 2026-11-11. Prices read from the PDF tables by scripts/ams_pdf.py.",
+  "result": "ok",
+  "rows": 4790,
+  "updated": "2026-11-11"
+ },
+ "census_trade": {
+  "checked": "2026-11-11",
+  "message": "set CENSUS_API_KEY",
+  "result": "no key",
+  "rows": null,
+  "updated": null
+ },
+ "eurostat_comext": {
+  "checked": "2026-11-11",
+  "message": "",
+  "notice": "Source: Eurostat, dataset DS-045409 (EU trade since 1988 by HS2-4-6 and CN8), https://ec.europa.eu/eurostat/databrowser/product/view/ds-045409, accessed 2026-11-11. Changed: quantity_kg is the quantity in 100 kg times 100, eur_per_kg is value_eur / quantity_kg. Eurostat is not responsible for these changes. Reuse policy: https://ec.europa.eu/eurostat/help/copyright-notice",
+  "result": "ok",
+  "rows": 9302,
+  "updated": "2026-11-11"
+ },
+ "eurostat_honey_price": {
+  "checked": "2026-11-11",
+  "message": "",
+  "notice": "Source: Eurostat, dataset apri_ap_anouta (Selling prices of animal products, absolute prices), product 12920000 Honey, https://ec.europa.eu/eurostat/databrowser/product/view/apri_ap_anouta, accessed 2026-11-11. Changed: eur_per_kg is eur_per_100kg / 100. Eurostat is not responsible for these changes. Reuse policy: https://ec.europa.eu/eurostat/help/copyright-notice",
+  "result": "ok",
+  "rows": 358,
+  "updated": "2026-11-11"
+ },
+ "federal_register": {
+  "checked": "2026-11-11",
+  "message": "",
+  "notice": "Source: Federal Register API (public domain), accessed 2026-11-11.",
+  "result": "ok",
+  "rows": 295,
+  "updated": "2026-11-11"
+ },
+ "statcan": {
+  "checked": "2026-11-11",
+  "message": "",
+  "notice": "Adapted from Statistics Canada, Table 32-10-0353-01 Production and value of honey, accessed 2026-11-11. This does not constitute an endorsement by Statistics Canada of this product. Licence: https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+  "result": "ok",
+  "rows": 5640,
+  "updated": "2026-11-11"
+ },
+ "usitc_hts": {
+  "checked": "2026-11-11",
+  "message": "",
+  "notice": "Source: USITC Harmonized Tariff Schedule REST API (public domain), accessed 2026-11-11.",
+  "result": "ok",
+  "rows": 7,
+  "updated": "2026-11-11"
+ }
+}

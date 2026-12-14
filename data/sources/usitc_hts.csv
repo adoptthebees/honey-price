@@ -1,0 +1,8 @@
+hts_number,suffix,indent,description,general,special,other,units
+0409.00.00,,0,Natural honey,1.9¢/kg,"Free (A+,AU,BH,CL,CO,D,E, IL,JO,KR,MA,OM,P,PA,PE,S, SG)",6.6¢/kg,
+0409.00.00.05,05,1,Certified Organic,,,,kg
+0409.00.00.10,10,2,Comb honey and honey packaged for retail sale,,,,kg
+0409.00.00.35,35,3,White or lighter,,,,kg
+0409.00.00.45,45,3,Extra light amber,,,,kg
+0409.00.00.56,56,3,Light amber,,,,kg
+0409.00.00.65,65,3,Amber or darker,,,,kg

@@ -1,0 +1,81 @@
+name: Update sources
+
+# Download the honey data of the public APIs each week into data/sources (scripts/sources.py).
+# The sources with a key run only when the repository has the secret:
+#   CENSUS_API_KEY  US Census international trade API (free: https://api.census.gov/data/key_signup.html)
+#   MARS_API_KEY    USDA AMS MyMarketNews API (free: log in at mymarketnews.ams.usda.gov, "Show API key")
+# A source that fails keeps its previous file. The workflow commits the other files, then fails,
+# so that GitHub sends a message about the failure.
+on:
+  schedule:
+    - cron: '17 7 * * 1'   # Mondays at 07:17 UTC
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Comma-separated source names (empty for all)
+        type: string
+        default: ''
+
+permissions:
+  contents: write   # commit the data
+
+concurrency:
+  group: update-sources
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # A schedule always runs on the default branch. A manual start from another branch must not commit.
+    if: github.event_name == 'schedule' || github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: Run the tests
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_sources.py'
+          python3 -m unittest discover -s scripts -p 'test_ams_api.py'
+          python3 -m unittest discover -s scripts -p 'test_ams_pdf.py'
+
+      - name: Install pdftotext
+        run: command -v pdftotext || (sudo apt-get update && sudo apt-get install --yes --no-install-recommends poppler-utils)
+
+      - name: Download the sources
+        id: sources
+        env:
+          ONLY: ${{ inputs.only }}
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+          MARS_API_KEY: ${{ secrets.MARS_API_KEY }}
+        run: |
+          set +e
+          if [ -n "$ONLY" ]; then
+            python3 scripts/sources.py --only "$ONLY"
+          else
+            python3 scripts/sources.py
+          fi
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Commit
+        run: |
+          git add data/sources
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            if git diff --cached --name-only | grep -q '\.csv$'; then
+              message="Update the honey source files"
+            else
+              message="Record the source status"
+            fi
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "$message"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+
+      - name: Fail when a source failed
+        if: steps.sources.outputs.code != '0'
+        run: |
+          jq -r 'to_entries[] | select(.value.result == "error") | "\(.key): \(.value.message)"' data/sources/status.json
+          exit 1

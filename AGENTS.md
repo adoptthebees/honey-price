@@ -125,11 +125,20 @@ These words are technical nouns for the data:
 - World total
 - World row
 - bee
+- beekeeper
+- province
+- currency
+- euro
+- reais
+- email
+- policy
 - year
 - month
 - week
 - day
 - Monday
+- Saturday
+- Sunday
 - two
 - minute
 - second
@@ -268,6 +277,8 @@ These words are technical nouns for the software:
 - MD5
 - UTC
 - AI
+- account
+- network
 
 These words are technical nouns for the documents:
 
@@ -400,6 +411,21 @@ These words are names:
 - USITC
 - Census
 - Brazil
+- MyMarketNews
+- eAuthentication
+- UN Comtrade
+- Comtrade
+- UN
+- Comext
+- EU
+- SIDRA
+- Canada
+- Statistics Canada
+- January
+- HS
+- September
+- October
+- Barchart
 
 Add each new technical noun to this list.
 
@@ -414,6 +440,7 @@ STE lets you use a technical verb that is not in the dictionary (Rule 1.12). The
 - sort
 - update
 - filter
+- publish
 
 Add each new technical verb to this list.
 

@@ -1,1 +1,4 @@
 __pycache__/
+/ams_honey_*.csv
+/data/sources/comtrade.csv
+/data/sources/ibge_sidra.csv
